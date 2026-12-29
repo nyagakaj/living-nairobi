@@ -1,0 +1,59 @@
+downloading https://download.geofabrik.de/africa/kenya-latest.osm.pbf
+OpenStreetMap as of 2026-12-28T21:21:02Z, 0 days old
+rail ways 1879 named stations 233
+{'mgr': 23053, 'sgr': 4385} track nodes
+  Embakasi Village commuter: 12.9 km, 5 of 5 stations
+  Syokimau commuter and SGR link: 18.2 km, 5 of 5 stations
+  Ruiru commuter: 31.7 km, 7 of 7 stations
+  not found on the mgr track: Embakasi
+  Lukenya commuter: 42.2 km, 6 of 7 stations
+  Limuru commuter: 49.4 km, 5 of 5 stations
+  Madaraka Express: 462.7 km, 9 of 9 stations
+  Suswa weekend train: 100.0 km, 5 of 5 stations
+overture release 2026-12-16.0
+overture clipped ok
+clip extent lon 36.630..37.140 lat -1.471..-1.120; frame 36.64..37.13 -1.46..-1.13
+1510254 buildings inside the frame
+5000000 10 {'road': 0, 'rail': 0, 'area': 0, 'water': 0, 'waterway': 0, 'pier': 0, 'tree': 78, 'lamp': 266, 'place': 86, 'poi': 1753, 'runway': 0, 'barrier': 0, 'named_building': 0, 'osm_building': 0, 'part': 0}
+10000000 18 {'road': 0, 'rail': 0, 'area': 0, 'water': 0, 'waterway': 0, 'pier': 0, 'tree': 217, 'lamp': 336, 'place': 132, 'poi': 2748, 'runway': 0, 'barrier': 0, 'named_building': 0, 'osm_building': 0, 'part': 0}
+15000000 26 {'road': 0, 'rail': 0, 'area': 0, 'water': 0, 'waterway': 0, 'pier': 0, 'tree': 217, 'lamp': 336, 'place': 137, 'poi': 2848, 'runway': 0, 'barrier': 0, 'named_building': 0, 'osm_building': 0, 'part': 0}
+20000000 34 {'road': 0, 'rail': 0, 'area': 0, 'water': 0, 'waterway': 0, 'pier': 0, 'tree': 217, 'lamp': 336, 'place': 137, 'poi': 2855, 'runway': 0, 'barrier': 0, 'named_building': 0, 'osm_building': 0, 'part': 0}
+25000000 41 {'road': 0, 'rail': 0, 'area': 0, 'water': 0, 'waterway': 0, 'pier': 0, 'tree': 217, 'lamp': 336, 'place': 140, 'poi': 2958, 'runway': 0, 'barrier': 0, 'named_building': 0, 'osm_building': 0, 'part': 0}
+30000000 49 {'road': 0, 'rail': 0, 'area': 0, 'water': 0, 'waterway': 0, 'pier': 0, 'tree': 312, 'lamp': 507, 'place': 148, 'poi': 3835, 'runway': 0, 'barrier': 0, 'named_building': 0, 'osm_building': 0, 'part': 0}
+35000000 57 {'road': 0, 'rail': 0, 'area': 0, 'water': 0, 'waterway': 0, 'pier': 0, 'tree': 322, 'lamp': 511, 'place': 148, 'poi': 3838, 'runway': 0, 'barrier': 0, 'named_building': 0, 'osm_building': 0, 'part': 0}
+40000000 65 {'road': 0, 'rail': 0, 'area': 0, 'water': 0, 'waterway': 0, 'pier': 0, 'tree': 373, 'lamp': 511, 'place': 149, 'poi': 3861, 'runway': 0, 'barrier': 0, 'named_building': 0, 'osm_building': 0, 'part': 0}
+45000000 73 {'road': 0, 'rail': 0, 'area': 0, 'water': 0, 'waterway': 0, 'pier': 0, 'tree': 456, 'lamp': 702, 'place': 191, 'poi': 3978, 'runway': 0, 'barrier': 0, 'named_building': 0, 'osm_building': 0, 'part': 0}
+50000000 81 {'road': 0, 'rail': 0, 'area': 0, 'water': 0, 'waterway': 0, 'pier': 0, 'tree': 625, 'lamp': 702, 'place': 249, 'poi': 4001, 'runway': 0, 'barrier': 0, 'named_building': 0, 'osm_building': 0, 'part': 0}
+55000000 89 {'road': 0, 'rail': 0, 'area': 0, 'water': 0, 'waterway': 0, 'pier': 0, 'tree': 752, 'lamp': 741, 'place': 335, 'poi': 4175, 'runway': 0, 'barrier': 0, 'named_building': 0, 'osm_building': 0, 'part': 0}
+60000000 97 {'road': 0, 'rail': 0, 'area': 0, 'water': 0, 'waterway': 0, 'pier': 0, 'tree': 1124, 'lamp': 743, 'place': 404, 'poi': 4845, 'runway': 0, 'barrier': 0, 'named_building': 0, 'osm_building': 0, 'part': 0}
+65000000 129 {'road': 16731, 'rail': 207, 'area': 2286, 'water': 293, 'waterway': 168, 'pier': 0, 'tree': 1383, 'lamp': 743, 'place': 425, 'poi': 5560, 'runway': 44, 'barrier': 300, 'named_building': 1797, 'osm_building': 43769, 'part': 21}
+70000000 208 {'road': 69419, 'rail': 389, 'area': 3570, 'water': 328, 'waterway': 412, 'pier': 0, 'tree': 1383, 'lamp': 743, 'place': 425, 'poi': 5845, 'runway': 97, 'barrier': 420, 'named_building': 2351, 'osm_building': 100906, 'part': 36}
+75000000 285 {'road': 75342, 'rail': 400, 'area': 4072, 'water': 348, 'waterway': 489, 'pier': 0, 'tree': 1383, 'lamp': 743, 'place': 425, 'poi': 5941, 'runway': 98, 'barrier': 451, 'named_building': 2744, 'osm_building': 416915, 'part': 50}
+80000000 361 {'road': 83695, 'rail': 448, 'area': 7133, 'water': 441, 'waterway': 682, 'pier': 0, 'tree': 1383, 'lamp': 743, 'place': 425, 'poi': 6026, 'runway': 117, 'barrier': 619, 'named_building': 3129, 'osm_building': 618018, 'part': 193}
+{'road': 93196, 'rail': 507, 'area': 8296, 'water': 469, 'waterway': 767, 'pier': 0, 'tree': 1383, 'lamp': 743, 'place': 425, 'poi': 6086, 'runway': 120, 'barrier': 659, 'named_building': 3408, 'osm_building': 658495, 'part': 433} 377
+fetching 117 Terrarium z13 tiles for 5600x3700 grid
+dtm10f saved: (3700, 5600) min/max m: 1414.6 2455.7
+[   3.1] water 0 390 piers 0
+[   4.1] height grid (1185, 1793) 17.25 1054.125
+[   4.2] tidal inland polys 0 []
+[   4.2] areas 8283
+[   4.4] roads 93075 rails 480 runways 120
+[   4.4] bridges 780 68
+[  11.0] overture buildings 1510254 osm buildings 658495 areas 18
+[  13.3] 0 / 4294 {}
+[  85.0] 500 / 4294 {'fover': 102946, 'bv': 4816111, 'mv': 4246179, 'trees': 132140, 'lamps': 37724, 'gbase': 942744, 'gover': 2207179}
+[ 132.5] 1000 / 4294 {'fover': 169718, 'bv': 8018747, 'mv': 7114101, 'trees': 250082, 'lamps': 60114, 'gbase': 1990624, 'gover': 4067970}
+[ 173.3] 1500 / 4294 {'fover': 238608, 'bv': 10830217, 'mv': 9643395, 'trees': 336606, 'lamps': 75305, 'gbase': 2902714, 'gover': 5359251}
+[ 207.3] 2000 / 4294 {'fover': 300702, 'bv': 12858840, 'mv': 11521293, 'trees': 420024, 'lamps': 81781, 'gbase': 3975643, 'gover': 6690748}
+[ 236.8] 2500 / 4294 {'fover': 353449, 'bv': 14699624, 'mv': 13268334, 'trees': 499704, 'lamps': 86131, 'gbase': 4889774, 'gover': 7646807}
+[ 260.9] 3000 / 4294 {'fover': 381512, 'bv': 16024832, 'mv': 14528907, 'trees': 544016, 'lamps': 90482, 'gbase': 5902114, 'gover': 8570591}
+[ 283.2] 3500 / 4294 {'fover': 397702, 'bv': 17289084, 'mv': 15754176, 'trees': 566905, 'lamps': 91981, 'gbase': 6940713, 'gover': 9317632}
+[ 298.7] 4000 / 4294 {'fover': 409814, 'bv': 18100133, 'mv': 16533852, 'trees': 578115, 'lamps': 91981, 'gbase': 7904160, 'gover': 9758732}
+[ 306.7] done {'fover': 415712, 'bv': 18310608, 'mv': 16732704, 'trees': 594619, 'lamps': 91981, 'gbase': 8523804, 'gover': 9972902, 'lv': 849792} {'g': 2072, 'f': 150, 'b': 1962, 'm': 1962, 'l': 147, 't': 1128}
+2240 1480 0.0
+shapes baked: 6 rail routes, 0 bus routes
+converted 7421 of 7421
+city version a44c6bdcc5
+nairobi baked into /home/runner/work/living-nairobi/living-nairobi/web/public/city
+[  118] buildings with details 21407, named places 14278
+RECORDS: 26678 of 1380152 buildings have details, 8997 named places are inside one, 22 with an article
