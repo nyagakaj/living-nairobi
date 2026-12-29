@@ -4,7 +4,10 @@
   "name": "Nairobi",
   "title": "Living Nairobi",
   "region": "Nairobi County",
-  "description": "A miniature Nairobi County with live flights and weather, and its trains running to the timetable.",
+  "description": "A miniature Nairobi County with live flights and weather, trains running to the timetable and matatus on their routes.",
+  "tagline": "Green City in the Sun",
+  "datumM": 1400,
+  "inland": true,
   "tz": "Africa/Nairobi",
   "center": {
     "lat": -1.28855,
@@ -143,8 +146,10 @@
   ],
   "text": {
     "searchHint": "Try KICC, Kibera or KQA",
+    "buildingRest": "Outline: OpenStreetMap and Overture Maps. Height: published or mapped where known. Most buildings here have none recorded, so theirs is a guess from size and kind.",
     "layers": {
-      "commuter": "Trains, by timetable"
+      "commuter": "Trains, by timetable",
+      "bus": "Matatus, simulated"
     },
     "credits": [
       "Aircraft from ",
@@ -173,9 +178,15 @@
         "geoBoundaries",
         "https://www.geoboundaries.org"
       ],
-      " ward boundaries."
+      " ward boundaries. Matatu routes from ",
+      [
+        "Digital Matatus",
+        "http://www.digitalmatatus.com"
+      ],
+      "."
     ],
     "more": [
+      "Matatus are simulated. Digital Matatus mapped the routes and how often vehicles left in 2014; one in three is drawn, on its real road, at the pace the survey found. None is a particular vehicle.",
       "Trains are placed on the track by the clock and the published timetable. No operator publishes live train positions, so a late or cancelled train will not show."
     ],
     "standing": "An independent experiment. Not affiliated with or endorsed by Kenya Railways, Kenya Airports Authority or any data provider. Not for navigation, safety or travel decisions."

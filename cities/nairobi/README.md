@@ -13,6 +13,8 @@ It publishes the map as a release and records it in this folder. The run's summa
 
 A map of this size can take well over the 10 minutes the original guide gives. The action allows up to four hours.
 
+**Build it again after pulling a change to `city.json`, `bake.json` or `tools/bake`.** The heights of the ground and of the towers, and the details on building cards, are part of the map.
+
 ## See it
 
 - **In the browser:** on GitHub, **Code → Codespaces → Create codespace on main**. In its terminal, run `sh cities/nairobi/start.sh`, then open port 8787 when offered.
@@ -30,6 +32,16 @@ Edit `timetable.json`. A running server rereads it.
 - **Limuru:** held back by its `hold` line. Confirm the current times with Kenya Railways, correct them and delete that line.
 - **Commuter days:** the timetable found does not state days of running, so trains run daily here. Add `"days": [1,2,3,4,5]` to a train to limit it to weekdays.
 
+## Landmarks and building cards
+
+- `landmarks.json` is the list behind the star button. Each has a name, kind, place, reach in metres (`r`), our own words and, if it has one, the title of its Wikipedia article. The article's opening and a free picture are fetched when a card opens, and only if the article is about the same spot.
+- `heights` in `bake.json` gives towers their published height, because the open map has none for many of them. `parts` says how one rises when its footprint takes in lower blocks too.
+- Everything else on a building's card comes from OpenStreetMap. Add a shop or an address there and it appears after the next map build.
+
+## Matatus
+
+They are simulated and say so: no operator publishes where they are. They follow the routes, headways and running times Digital Matatus surveyed in 2014, from 6:00 to 21:00, one vehicle in three. Switch them off under Layers.
+
 ## Places and constituencies
 
 - `areas.geojson` holds the constituency outlines. They are simplified and are not a legal boundary.
@@ -39,6 +51,7 @@ Edit `timetable.json`. A running server rereads it.
 ## Before making it public
 
 - adsb.fi, the first aircraft source, is for personal and non-commercial use. Set `AIRCRAFT_PROVIDER=adsb.lol`, or ask adsb.fi for permission.
+- Digital Matatus states no licence in its files. Credit it, and ask first.
 - Kenya Railways states no licence for its timetable. Ask first.
 - Keep the OpenStreetMap credit and the "Part of Living World" line.
 - Hosting: [docs/DEPLOY.md](../../docs/DEPLOY.md).

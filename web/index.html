@@ -30,6 +30,7 @@ html,body{margin:0;height:100%;background:#14181d;color:#f2eee5}
 .boot svg{width:min(560px,84vw);height:auto;overflow:visible;fill:none;stroke:#e9c98c;stroke-width:1.300;stroke-linejoin:round;stroke-linecap:round}
 .boot svg .ghost{stroke:#f2eee51c}.boot svg .ink{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s ease-out}.boot svg .sea{stroke:#6fa3b866}
 .boot h1{font:500 clamp(34px,6vw,50px)/1 Newsreader,Georgia,serif;letter-spacing:-.015em;margin:26px 0 0}
+.boot h2{font:italic 400 clamp(17px,2.6vw,22px)/1.3 Newsreader,Georgia,serif;color:#e9c98c;margin:12px 0 0}
 .boot p{font:14px/1.45 'Instrument Sans Variable',system-ui,sans-serif;color:#f2eee5a0;margin:10px 0 0;min-height:1.450em}
 .fall{position:fixed;inset:0;z-index:10;background:#14181d}.fall video,.fall img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .fall div{position:absolute;left:0;right:0;bottom:0;padding:120px 24px 36px;background:linear-gradient(#14181d00,#14181de6 62%);font:15px/1.5 'Instrument Sans Variable',system-ui,sans-serif}
@@ -41,7 +42,7 @@ html,body{margin:0;height:100%;background:#14181d;color:#f2eee5}
 <div id="stage"><canvas id="city" aria-label="Live three-dimensional map of %CITY_NAME%"></canvas></div><div id="ui"></div>
 <div class="boot" role="status">
 %CITY_BOOT%
-<h1>%CITY_TITLE%</h1><p>Laying out the streets</p>
+<h1>%CITY_TITLE%</h1>%CITY_TAGLINE%<p>Laying out the streets</p>
 </div>
 <noscript><div class="fall"><img src="/media/poster.jpg" alt="%CITY_TITLE%"><div><h1>%CITY_TITLE%</h1><p>%CITY_DESC% It needs JavaScript to run.</p>%CITY_BY%</div></div></noscript>
 <script type="module" src="/src/main.ts"></script>

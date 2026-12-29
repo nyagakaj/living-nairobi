@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { MOVING, type Entity, type EntityKind } from '../../../shared/model.ts';
 import { toX, toZ } from '../../../shared/geo.ts';
+import { CITY } from '../../../shared/city.ts';
 import { U } from '../engine/env.ts';
 import type { Engine } from '../engine/engine.ts';
 import { Batch, MODELS } from './models.ts';
@@ -22,7 +23,9 @@ const DR = new Set<EntityKind>(['aircraft', 'helicopter', 'vessel']);
 const ICAO_W = /^(B76|B77|B78|A33|A34|A35|A30|A31[0]|MD11|DC10|B74|A38|IL96)/, ICAO_R = /^(E1[0-9]|E7|E9[0]|CRJ|E45|E135|E145|E170|E75)/, ICAO_P = /^(DH8|AT[4-7]|DHC|SF34|C402|TECN|P212|PC12|C208|B190|BE[129]|SW4|JS|E120)/, ICAO_B = /^(GL|CL[36]|C25|C5[0-9]|C6[0-9]|C7[0-9]|LJ|F2T|F9|FA|E5|H25|G[A1-9]|GA|ASTR|BE40|HDJT|PRM|PC24|SF50|EA50)/;
 export function aircraftModel(type = '', cat = ''): string { if (/^B74|A38|A34/.test(type)) return 'quad'; if (ICAO_W.test(type) || cat === 'A5') return 'wide'; if (ICAO_R.test(type)) return 'regional'; if (ICAO_P.test(type)) return 'prop'; if (ICAO_B.test(type)) return 'bizjet'; if (cat === 'A7' || /^(H60|EC|AS3|B40|B06|R44|R22|S76|A109|A139|B429)/.test(type)) return 'heli'; if (cat === 'A1' || /^(C1|P28|SR2|DA|BE3|M20|PA|C82)/.test(type)) return 'ga'; return cat === 'A2' ? 'bizjet' : 'narrow'; }
 /** Compress altitude so cruising traffic stays inside the diorama while approaches remain true. */
-export const skyY = (alt: number) => (alt < 250 ? alt : 250 + (alt - 250) * 0.22);
+// in a high city both the squeeze and the drawn height count from the airfield, or planes would sit on the ground until well above it
+const FIELD = CITY.datumM ? CITY.airport?.groundM ?? CITY.datumM : 0, LIFT = FIELD - (CITY.datumM ?? 0);
+export const skyY = (msl: number) => { const alt = msl - FIELD; return LIFT + (alt < 250 ? alt : 250 + (alt - 250) * 0.22); };
 const AIRLINE: [RegExp, string][] = [[/^JBU/, '#1b4f9c'], [/^DAL|^EDV/, '#a3132f'], [/^AAL|^RPA|^ENY|^JIA|^PDT/, '#2f66a8'], [/^UAL/, '#12418c'], [/^SWA/, '#e0a526'], [/^NKS/, '#e5c419'], [/^FFT/, '#2c7a4b'], [/^KAP/, '#2a6ca0'], [/^BAW/, '#1f3c7d'], [/^DLH/, '#1b2f5f'], [/^AFR/, '#2a3f8f'], [/^EIN/, '#1d8a6b'], [/^ICE/, '#173a72'], [/^UAE/, '#b4232c'], [/^QTR/, '#6b2140'], [/^THY/, '#b3202b'], [/^FDX/, '#5b2c86'], [/^UPS/, '#5c3b1e'], [/^ACA|^JZA/, '#b3202b'], [/^VIR/, '#a8182f'], [/^KLM/, '#2f9fd0'], [/^TAP/, '#2e8a4e'], [/^SAS/, '#23357a'], [/^IBE/, '#c8872a'], [/^HAL/, '#5b2a7a'], [/^ASA/, '#1d4f72']];
 
 export class Fleet {

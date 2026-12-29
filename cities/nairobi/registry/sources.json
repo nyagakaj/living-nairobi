@@ -45,5 +45,52 @@
    "result": "85 wards join into 17 constituencies that cover the county with no gaps"
   },
   "limitations": "Simplified outlines, not a legal boundary. Woodley and Matopeni wards were missing from the source and are taken from the gaps they left. The national park is drawn as an area of its own and cut out of the constituencies around it."
+ },
+ {
+  "id": "matatus-nairobi",
+  "name": "Matatus",
+  "provider": "Digital Matatus routes and headways, simulated",
+  "category": "transit",
+  "docs": "http://www.digitalmatatus.com",
+  "endpoint": null,
+  "dataType": "Routes, stops, running times and headways (matatu.json), from the GTFS survey",
+  "coverage": "Nairobi and its surroundings",
+  "auth": "none",
+  "pricing": "free",
+  "rateLimit": "no requests are made",
+  "updateFrequency": "never: a survey of 2014",
+  "observedLatency": null,
+  "license": "Published openly by Digital Matatus; no licence is stated in the files. Credit them, and ask before a public launch",
+  "class": "simulated",
+  "status": "integrated",
+  "tested": {
+   "at": "2026-12-28",
+   "result": "Every vehicle moves along its route at the surveyed pace"
+  },
+  "limitations": "Not live and not real vehicles: a picture of usual traffic in 2014. One vehicle in three is drawn. The survey runs from 6:00 to 21:00, so none show at night. Routes have changed since.",
+  "adapter": "cities/nairobi/adapters/transit/matatus.ts"
+ },
+ {
+  "id": "landmarks-nairobi",
+  "name": "Landmarks",
+  "provider": "Written for this map; articles and pictures from Wikipedia and Wikimedia Commons",
+  "category": "geography",
+  "docs": "https://en.wikipedia.org",
+  "endpoint": null,
+  "dataType": "landmarks.json, with each article and picture fetched when a card is opened",
+  "coverage": "65 places",
+  "auth": "none",
+  "pricing": "free",
+  "rateLimit": "no requests are made",
+  "updateFrequency": "by hand",
+  "observedLatency": null,
+  "license": "Own words. Wikipedia text CC BY-SA 4.0; each picture credited with its own licence",
+  "class": "static",
+  "status": "baked",
+  "tested": {
+   "at": "2026-12-28",
+   "result": "Positions come from the map. Articles not yet fetched from a running server"
+  },
+  "limitations": "An article is shown only when its place matches the landmark. Some landmarks have none."
  }
 ]

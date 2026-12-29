@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import type { Landmark } from '../../../shared/city.ts';
 import { ROOT } from '../../../server/src/core/load.ts';
 import { AIRLINE, CARRIERS } from '../../../server/src/adapters/air/_privacy.ts';
+import { matatus, type Survey } from '../adapters/transit/_matatu.ts';
 import { placed, runs, type Rail, type Timetable } from '../adapters/transit/_timetable.ts';
 
 const tt: Timetable & { stations: Record<string, unknown> } = JSON.parse(readFileSync(join(ROOT, 'cities/nairobi/timetable.json'), 'utf8'));
@@ -38,6 +40,28 @@ describe('the timetable', () => {
 
 it('shows the airlines that fly to Nairobi when a source lacks owner data', () => {
   for (const c of ['KQA112', 'JMA8654', 'ETH855', 'RWD452']) expect(CARRIERS.has(AIRLINE.exec(c)![1]), c).toBe(true);
+});
+
+describe('the matatus', () => {
+  const s: Survey = JSON.parse(readFileSync(join(ROOT, 'cities/nairobi/matatu.json'), 'utf8')), noon = at('2026-12-29T12:00');
+  it('are about in the day, thickest at rush hour, and gone at night, as the survey has them', () => {
+    const n = (t: string) => matatus(s, at('2026-12-29T' + t)).length;
+    expect(n('08:00')).toBeGreaterThan(n('12:00')); expect(n('08:00')).toBeLessThan(1200); expect(n('12:00')).toBeGreaterThan(100); expect(n('03:00')).toBe(0);
+  });
+  it('move along their route at a road pace and keep their identity', () => {
+    const a = new Map(matatus(s, noon).map((m) => [m.id, m])), b = matatus(s, noon + 12e3); expect(a.size).toBe(matatus(s, noon).length); let kept = 0;
+    for (const m of b) { const o = a.get(m.id); if (!o) continue; kept++; const d = Math.hypot((m.lat - o.lat) * 110575, (m.lon - o.lon) * 111291); expect(d, m.id).toBeLessThan(12 * 20); }
+    expect(kept / a.size).toBeGreaterThan(0.95);
+  });
+});
+
+describe('the landmarks', () => {
+  const city = JSON.parse(readFileSync(join(ROOT, 'cities/nairobi/city.json'), 'utf8')), L = JSON.parse(readFileSync(join(ROOT, 'cities/nairobi/landmarks.json'), 'utf8')) as Landmark[];
+  it('each have an id, a place on the map and something to say', () => {
+    expect(new Set(L.map((l) => l.id)).size).toBe(L.length); const b = city.bounds;
+    for (const l of L) { expect(l.id).toMatch(/^[a-z0-9-]{1,60}$/); expect(l.lat > b.south && l.lat < b.north && l.lon > b.west && l.lon < b.east, l.id).toBe(true); expect(l.text.length, l.id).toBeGreaterThan(10); expect(l.r, l.id).toBeGreaterThan(10); }
+  });
+  it('sets the drawn ground under the lowest land and leaves room for the hills', () => { expect(city.datumM).toBeLessThan(1417); expect(2470 - city.datumM).toBeLessThan(1840); expect(city.inland).toBe(true); });
 });
 
 describe('the county', () => {

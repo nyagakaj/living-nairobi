@@ -11,6 +11,7 @@ M_LAT = 111132.954 - 559.822 * math.cos(2 * _p) + 1.175 * math.cos(4 * _p)
 M_LON = 111412.84 * math.cos(_p) - 93.5 * math.cos(3 * _p) + 0.118 * math.cos(5 * _p)
 S, W, N, E = (CITY['bounds'][k] for k in ('south', 'west', 'north', 'east'))
 TILE = 1000
+DATUM = float(CITY.get('datumM') or 0)  # metres above sea level that drawn heights count from
 def fwd(lon, lat): return (np.asarray(lon) - LON0) * M_LON, (np.asarray(lat) - LAT0) * M_LAT
 def inv(x, n): return np.asarray(x) / M_LON + LON0, np.asarray(n) / M_LAT + LAT0
 def to_local(geom):

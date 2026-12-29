@@ -17,12 +17,21 @@ export interface City {
   /** the wider area in words, "Greater Boston" */
   region: string;
   description: string;
+  /** a line under the title while the city loads, such as a nickname */
+  tagline?: string;
   /** IANA time zone the city keeps */
   tz: string;
   /** origin of the local metric frame: x east and z south of here, in metres */
   center: { lat: number; lon: number };
   /** what is baked and what feeds are clipped to */
   bounds: { south: number; west: number; north: number; east: number };
+  /**
+   * Metres above sea level that the drawn ground counts from; 0 when left out. The tiles hold heights up to 2,047 m, so a
+   * high city sets this a little under its lowest ground. The map must be built again after a change.
+   */
+  datumM?: number;
+  /** true for a city with no coast in its bounds: no sea is drawn under or around it */
+  inland?: boolean;
   /** where ships are followed: [south, west, north, east]. Left out, the bounds are used. */
   sea?: [number, number, number, number];
   /** where aircraft are asked for: a point and a radius in nautical miles. Left out, the centre and 40. */
@@ -98,7 +107,27 @@ export interface City {
 /** The engine's own credit, which every city shows in About unless its file says `"credit": false`. */
 export const ENGINE = { title: 'Living Boston', repo: 'https://github.com/RealMithrandir/living-boston', world: ['Living World', 'https://world.pja.fyi'] as [string, string] };
 
+/** A place worth finding, from cities/<id>/landmarks.json. */
+export interface Landmark {
+  /** lowercase letters, digits and hyphens */
+  id: string; name: string;
+  /** the heading it is listed under */
+  kind: string; lat: number; lon: number;
+  /** how far around the point counts as the place, metres */
+  r: number;
+  /** a sentence or two of our own */
+  text: string;
+  /** title of its English Wikipedia article */
+  wiki?: string;
+  /** names it goes by on the map */
+  also?: string[];
+  /** a better view of it than the usual one */
+  view?: Partial<Pose>;
+}
 declare const __CITY__: City | undefined;
+declare const __LANDMARKS__: Landmark[] | undefined;
+/** The city's landmarks, for the browser; the build puts them in. */
+export const LANDMARKS: Landmark[] = typeof __LANDMARKS__ !== 'undefined' ? __LANDMARKS__ : [];
 // held in a name so the bundler does not take the paths below for assets to ship
 const HERE = import.meta.url;
 
@@ -144,6 +173,7 @@ export function check(c: any, id: string): City {
   const n = c.newsletter;
   if (n !== undefined && (!web(n?.action) || typeof n.label !== 'string' || !n.label || (n.tag !== undefined && !/^[a-z0-9-]+$/.test(n.tag)) || (n.credit !== undefined && !(Array.isArray(n.credit) && typeof n.credit[0] === 'string' && web(n.credit[1]))))) bad('"newsletter" needs an https "action" and a "label"; "tag" is lowercase letters, digits and hyphens; "credit" is [text, https address]');
   if (c.credit !== undefined && typeof c.credit !== 'boolean') bad('"credit" is true or false');
+  if (c.datumM !== undefined && !num(c.datumM, -450, 6000)) bad('"datumM" is metres above sea level');
   if (c.seasons !== undefined && !['north', 'south', 'evergreen'].includes(c.seasons)) bad('"seasons" is "north", "south" or "evergreen"');
   return c as City;
 }

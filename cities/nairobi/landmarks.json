@@ -1,0 +1,800 @@
+[
+ {
+  "id": "kicc",
+  "name": "KICC",
+  "kind": "Towers",
+  "lat": -1.288523,
+  "lon": 36.823082,
+  "r": 85,
+  "text": "The round tower beside City Square, and Nairobi's best-known building. Designed by Karl Henrik Nøstvik with David Mutiso, and opened in 1973. The cone beside it is an 800-seat amphitheatre.",
+  "wiki": "Kenyatta International Convention Centre",
+  "also": [
+   "Kenyatta International Convention Centre",
+   "KICC Observation Plattform"
+  ],
+  "view": {
+   "dist": 760,
+   "tilt": 22
+  }
+ },
+ {
+  "id": "national-park",
+  "name": "Nairobi National Park",
+  "kind": "Parks and wildlife",
+  "lat": -1.372656,
+  "lon": 36.809622,
+  "r": 5200,
+  "text": "Lions, rhinos and giraffes with the city skyline behind them. The park begins about 7 km from the centre and is fenced on the city side.",
+  "wiki": "Nairobi National Park",
+  "also": [
+   "Nairobi National Park"
+  ],
+  "view": {
+   "dist": 17000,
+   "tilt": 30
+  }
+ },
+ {
+  "id": "jkia",
+  "name": "Jomo Kenyatta International Airport",
+  "kind": "Getting around",
+  "lat": -1.318846,
+  "lon": 36.928229,
+  "r": 1900,
+  "text": "Kenya's main airport and the home of Kenya Airways. The planes here are live.",
+  "wiki": "Jomo Kenyatta International Airport",
+  "also": [
+   "JKIA",
+   "NBO"
+  ],
+  "view": {
+   "dist": 7000,
+   "tilt": 34
+  }
+ },
+ {
+  "id": "britam-tower",
+  "name": "Britam Tower",
+  "kind": "Towers",
+  "lat": -1.300017,
+  "lon": 36.813216,
+  "r": 45,
+  "text": "The tallest finished building in Nairobi, in Upper Hill: 200 m to the tip of its mast.",
+  "wiki": "Britam Tower",
+  "view": {
+   "dist": 1100,
+   "tilt": 20
+  }
+ },
+ {
+  "id": "uhuru-park",
+  "name": "Uhuru Park",
+  "kind": "Parks and wildlife",
+  "lat": -1.287646,
+  "lon": 36.815013,
+  "r": 330,
+  "text": "The city's great open lawn, opened in 1969. Wangari Maathai led the campaign in 1989 that stopped a 60-storey tower being built on it.",
+  "wiki": "Uhuru Park"
+ },
+ {
+  "id": "national-museum",
+  "name": "Nairobi National Museum",
+  "kind": "History and culture",
+  "lat": -1.273999,
+  "lon": 36.814977,
+  "r": 130,
+  "text": "Kenya's history, birds and art on Museum Hill, with fossils from around Lake Turkana.",
+  "wiki": "Nairobi National Museum",
+  "also": [
+   "National Museum"
+  ]
+ },
+ {
+  "id": "karura",
+  "name": "Karura Forest",
+  "kind": "Parks and wildlife",
+  "lat": -1.244236,
+  "lon": 36.836578,
+  "r": 2000,
+  "text": "More than 1,000 hectares of forest inside the city, saved from developers in the 1990s by the campaign Wangari Maathai led.",
+  "wiki": "Karura Forest",
+  "view": {
+   "dist": 8000
+  }
+ },
+ {
+  "id": "parliament",
+  "name": "Parliament Buildings",
+  "kind": "Government and civic",
+  "lat": -1.290024,
+  "lon": 36.820018,
+  "r": 110,
+  "text": "Where the National Assembly sits, with its clock tower. The Senate meets close by.",
+  "wiki": "Parliament Buildings, Nairobi",
+  "also": [
+   "Kenya Parliament Buildings"
+  ]
+ },
+ {
+  "id": "nairobi-station",
+  "name": "Nairobi Central Station",
+  "kind": "Getting around",
+  "lat": -1.291652,
+  "lon": 36.828563,
+  "r": 150,
+  "text": "The commuter station. The city grew from the rail depot set up here in 1899.",
+  "wiki": "Nairobi railway station",
+  "also": [
+   "Nairobi Central Railway Station",
+   "Nairobi Railway Station"
+  ]
+ },
+ {
+  "id": "sgr",
+  "name": "Nairobi SGR Terminus",
+  "kind": "Getting around",
+  "lat": -1.354496,
+  "lon": 36.898407,
+  "r": 300,
+  "text": "Where the Madaraka Express leaves for Mombasa, on the standard gauge line opened in 2017.",
+  "wiki": "Nairobi Terminus",
+  "also": [
+   "Nairobi Terminus",
+   "Syokimau SGR"
+  ]
+ },
+ {
+  "id": "un",
+  "name": "United Nations Office at Nairobi",
+  "kind": "Government and civic",
+  "lat": -1.234596,
+  "lon": 36.816397,
+  "r": 420,
+  "text": "The UN headquarters in Africa, and the world headquarters of UNEP and UN-Habitat.",
+  "wiki": "United Nations Office at Nairobi",
+  "also": [
+   "UNON",
+   "UNEP",
+   "UN Gigiri"
+  ]
+ },
+ {
+  "id": "kibera",
+  "name": "Kibera",
+  "kind": "History and culture",
+  "lat": -1.313872,
+  "lon": 36.788057,
+  "r": 800,
+  "text": "One of Africa's largest informal settlements, and among the most carefully mapped: residents drew it themselves for Map Kibera, starting in 2009.",
+  "wiki": "Kibera",
+  "view": {
+   "dist": 3400,
+   "tilt": 38
+  }
+ },
+ {
+  "id": "nyayo-stadium",
+  "name": "Nyayo National Stadium",
+  "kind": "Sport",
+  "lat": -1.305281,
+  "lon": 36.824448,
+  "r": 200,
+  "text": "Finished in 1983. Football and national-day celebrations.",
+  "wiki": "Nyayo National Stadium",
+  "also": [
+   "Nyayo Stadium"
+  ]
+ },
+ {
+  "id": "kasarani",
+  "name": "Moi International Sports Centre, Kasarani",
+  "kind": "Sport",
+  "lat": -1.22841,
+  "lon": 36.889951,
+  "r": 420,
+  "text": "Kenya's largest stadium, built for the 1987 All-Africa Games, with an indoor arena beside it.",
+  "wiki": "Moi International Sports Centre",
+  "also": [
+   "Kasarani Stadium",
+   "Safaricom Indoor Arena"
+  ]
+ },
+ {
+  "id": "giraffe-centre",
+  "name": "Giraffe Centre",
+  "kind": "Parks and wildlife",
+  "lat": -1.376563,
+  "lon": 36.744594,
+  "r": 210,
+  "text": "Where visitors hand-feed Rothschild's giraffes in Lang'ata.",
+  "wiki": "Giraffe Centre",
+  "also": [
+   "Giraffe Center"
+  ]
+ },
+ {
+  "id": "blixen",
+  "name": "Karen Blixen Museum",
+  "kind": "History and culture",
+  "lat": -1.351973,
+  "lon": 36.712517,
+  "r": 120,
+  "text": "The farmhouse of the author of Out of Africa, at the foot of the Ngong Hills.",
+  "wiki": "Karen Blixen Museum"
+ },
+ {
+  "id": "gtc",
+  "name": "Global Trade Centre",
+  "kind": "Towers",
+  "lat": -1.270996,
+  "lon": 36.808589,
+  "r": 45,
+  "text": "The 184 m office tower of a five-tower group in Westlands.",
+  "wiki": "Global Trade Center (Nairobi)",
+  "also": [
+   "GTC office Tower",
+   "GTC"
+  ],
+  "view": {
+   "dist": 1200,
+   "tilt": 20
+  }
+ },
+ {
+  "id": "uap",
+  "name": "UAP Old Mutual Tower",
+  "kind": "Towers",
+  "lat": -1.299249,
+  "lon": 36.81938,
+  "r": 60,
+  "text": "163 m, in Upper Hill. The tallest building in Nairobi until Britam Tower.",
+  "wiki": "UAP Old Mutual Tower",
+  "view": {
+   "dist": 1000,
+   "tilt": 20
+  }
+ },
+ {
+  "id": "times-tower",
+  "name": "Times Tower",
+  "kind": "Towers",
+  "lat": -1.290512,
+  "lon": 36.8239,
+  "r": 45,
+  "text": "Headquarters of the Kenya Revenue Authority: 140 m, finished in 2000, and the tallest in the country for many years.",
+  "wiki": "Times Tower (Nairobi)",
+  "view": {
+   "dist": 900,
+   "tilt": 20
+  }
+ },
+ {
+  "id": "teleposta",
+  "name": "Teleposta Towers",
+  "kind": "Towers",
+  "lat": -1.286289,
+  "lon": 36.819173,
+  "r": 70,
+  "text": "120 m, finished in 1999, with the General Post Office at its foot.",
+  "wiki": "Teleposta Towers",
+  "also": [
+   "GPO"
+  ],
+  "view": {
+   "dist": 900,
+   "tilt": 20
+  }
+ },
+ {
+  "id": "prism",
+  "name": "Prism Tower",
+  "kind": "Towers",
+  "lat": -1.293099,
+  "lon": 36.808903,
+  "r": 40,
+  "text": "133 m of angled glass in Upper Hill, finished in 2018.",
+  "wiki": "Prism Tower",
+  "view": {
+   "dist": 900,
+   "tilt": 20
+  }
+ },
+ {
+  "id": "le-mac",
+  "name": "Le'Mac",
+  "kind": "Towers",
+  "lat": -1.261645,
+  "lon": 36.789638,
+  "r": 50,
+  "text": "126 m of flats and offices on Church Road, Westlands, finished in 2017.",
+  "also": [
+   "Le Mac"
+  ],
+  "view": {
+   "dist": 900,
+   "tilt": 20
+  }
+ },
+ {
+  "id": "bunge",
+  "name": "Bunge Tower",
+  "kind": "Towers",
+  "lat": -1.291372,
+  "lon": 36.820521,
+  "r": 45,
+  "text": "Offices for members of Parliament, finished in 2024: 125 m.",
+  "view": {
+   "dist": 900,
+   "tilt": 20
+  }
+ },
+ {
+  "id": "88-nairobi",
+  "name": "88 Nairobi Condominium Tower",
+  "kind": "Towers",
+  "lat": -1.292764,
+  "lon": 36.807591,
+  "r": 45,
+  "text": "48 floors of flats, 150 m tall, in Upper Hill.",
+  "also": [
+   "88 Nairobi"
+  ],
+  "view": {
+   "dist": 900,
+   "tilt": 20
+  }
+ },
+ {
+  "id": "city-hall",
+  "name": "City Hall",
+  "kind": "Government and civic",
+  "lat": -1.286425,
+  "lon": 36.821078,
+  "r": 70,
+  "text": "The seat of the Nairobi City County government.",
+  "also": [
+   "City Hall Annexe",
+   "Nairobi City Hall"
+  ]
+ },
+ {
+  "id": "supreme-court",
+  "name": "Supreme Court of Kenya",
+  "kind": "Government and civic",
+  "lat": -1.287492,
+  "lon": 36.823082,
+  "r": 55,
+  "text": "The country's highest court, in the old law courts beside City Square.",
+  "wiki": "Supreme Court of Kenya"
+ },
+ {
+  "id": "state-house",
+  "name": "State House",
+  "kind": "Government and civic",
+  "lat": -1.282862,
+  "lon": 36.802209,
+  "r": 260,
+  "text": "The President's official residence, in its own grounds.",
+  "wiki": "State House, Nairobi"
+ },
+ {
+  "id": "harambee-house",
+  "name": "Harambee House",
+  "kind": "Government and civic",
+  "lat": -1.289744,
+  "lon": 36.821986,
+  "r": 55,
+  "text": "Government offices on Harambee Avenue."
+ },
+ {
+  "id": "jogoo-house",
+  "name": "Jogoo House",
+  "kind": "Government and civic",
+  "lat": -1.288731,
+  "lon": 36.824367,
+  "r": 60,
+  "text": "The Ministry of Education."
+ },
+ {
+  "id": "archives",
+  "name": "Kenya National Archives",
+  "kind": "History and culture",
+  "lat": -1.284905,
+  "lon": 36.825948,
+  "r": 45,
+  "text": "The nation's records and Joseph Murumbi's art collection, in a former bank on Moi Avenue.",
+  "wiki": "Kenya National Archives"
+ },
+ {
+  "id": "mcmillan",
+  "name": "McMillan Memorial Library",
+  "kind": "History and culture",
+  "lat": -1.283522,
+  "lon": 36.82115,
+  "r": 45,
+  "text": "Nairobi's oldest library, opened in 1931. Look for the stone lions.",
+  "wiki": "McMillan Memorial Library",
+  "also": [
+   "McMillan Library"
+  ]
+ },
+ {
+  "id": "railway-museum",
+  "name": "Nairobi Railway Museum",
+  "kind": "History and culture",
+  "lat": -1.293614,
+  "lon": 36.822642,
+  "r": 90,
+  "text": "Engines and carriages of the Uganda Railway.",
+  "wiki": "Nairobi Railway Museum"
+ },
+ {
+  "id": "national-theatre",
+  "name": "Kenya National Theatre",
+  "kind": "History and culture",
+  "lat": -1.278611,
+  "lon": 36.815579,
+  "r": 45,
+  "text": "The national stage, open since 1952.",
+  "wiki": "Kenya National Theatre"
+ },
+ {
+  "id": "bomas",
+  "name": "Bomas of Kenya",
+  "kind": "History and culture",
+  "lat": -1.337594,
+  "lon": 36.768666,
+  "r": 260,
+  "text": "Traditional homesteads of many Kenyan communities, with dance every day.",
+  "wiki": "Bomas of Kenya"
+ },
+ {
+  "id": "uhuru-gardens",
+  "name": "Uhuru Gardens",
+  "kind": "History and culture",
+  "lat": -1.327709,
+  "lon": 36.790384,
+  "r": 330,
+  "text": "Where Kenya's flag was first raised, on 12 December 1963.",
+  "wiki": "Uhuru Gardens"
+ },
+ {
+  "id": "bomb-memorial",
+  "name": "August 7th Memorial Park",
+  "kind": "History and culture",
+  "lat": -1.28902,
+  "lon": 36.826874,
+  "r": 40,
+  "text": "Where the United States embassy stood until the bombing of 7 August 1998. It remembers those who died.",
+  "wiki": "August 7th Memorial Park"
+ },
+ {
+  "id": "dedan",
+  "name": "Dedan Kimathi statue",
+  "kind": "History and culture",
+  "lat": -1.285005,
+  "lon": 36.824196,
+  "r": 22,
+  "text": "The Mau Mau field marshal, on Kimathi Street.",
+  "also": [
+   "Dedan Kimathi Statue"
+  ],
+  "view": {
+   "dist": 420
+  }
+ },
+ {
+  "id": "mboya",
+  "name": "Tom Mboya statue",
+  "kind": "History and culture",
+  "lat": -1.284734,
+  "lon": 36.825382,
+  "r": 22,
+  "text": "Remembers the minister killed close by in 1969.",
+  "also": [
+   "Tom Mboya Statue"
+  ],
+  "view": {
+   "dist": 420
+  }
+ },
+ {
+  "id": "jamia",
+  "name": "Jamia Mosque",
+  "kind": "Faith",
+  "lat": -1.283467,
+  "lon": 36.820764,
+  "r": 60,
+  "text": "The city centre's great mosque, with its silver domes.",
+  "wiki": "Jamia Mosque (Nairobi)"
+ },
+ {
+  "id": "holy-family",
+  "name": "Holy Family Basilica",
+  "kind": "Faith",
+  "lat": -1.287212,
+  "lon": 36.820674,
+  "r": 50,
+  "text": "The Catholic cathedral of Nairobi.",
+  "wiki": "Cathedral Basilica of the Holy Family (Nairobi)"
+ },
+ {
+  "id": "all-saints",
+  "name": "All Saints' Cathedral",
+  "kind": "Faith",
+  "lat": -1.289337,
+  "lon": 36.813504,
+  "r": 60,
+  "text": "The Anglican cathedral, built in stone in the Gothic style.",
+  "wiki": "All Saints' Cathedral, Nairobi",
+  "also": [
+   "All Saints Cathedral"
+  ]
+ },
+ {
+  "id": "swaminarayan",
+  "name": "Swaminarayan Temple, Forest Road",
+  "kind": "Faith",
+  "lat": -1.268681,
+  "lon": 36.816145,
+  "r": 60,
+  "text": "A Hindu temple of the Swaminarayan faith, on Forest Road.",
+  "also": [
+   "East Africa Satsang Swaminarayan Temple"
+  ]
+ },
+ {
+  "id": "arboretum",
+  "name": "Nairobi Arboretum",
+  "kind": "Parks and wildlife",
+  "lat": -1.276522,
+  "lon": 36.803781,
+  "r": 260,
+  "text": "Hundreds of tree species and walking paths beside State House, set out in 1907.",
+  "wiki": "Nairobi Arboretum"
+ },
+ {
+  "id": "city-park",
+  "name": "City Park",
+  "kind": "Parks and wildlife",
+  "lat": -1.263644,
+  "lon": 36.829974,
+  "r": 460,
+  "text": "Old forest with monkeys, and the graves of Joseph and Sheila Murumbi.",
+  "wiki": "City Park, Nairobi"
+ },
+ {
+  "id": "central-park",
+  "name": "Central Park",
+  "kind": "Parks and wildlife",
+  "lat": -1.284752,
+  "lon": 36.815202,
+  "r": 170,
+  "text": "Across Kenyatta Avenue from Uhuru Park."
+ },
+ {
+  "id": "jeevanjee",
+  "name": "Jeevanjee Gardens",
+  "kind": "Parks and wildlife",
+  "lat": -1.281288,
+  "lon": 36.819739,
+  "r": 70,
+  "text": "Given to the city by the merchant A. M. Jeevanjee, and still a place for open-air debate.",
+  "wiki": "Jeevanjee Gardens",
+  "also": [
+   "Jevanjee Gardens",
+   "Jevanjee"
+  ]
+ },
+ {
+  "id": "safari-walk",
+  "name": "Nairobi Safari Walk",
+  "kind": "Parks and wildlife",
+  "lat": -1.336572,
+  "lon": 36.777535,
+  "r": 190,
+  "text": "Boardwalks over wildlife enclosures, at the national park's main gate.",
+  "also": [
+   "Nairobi Safari Walk"
+  ]
+ },
+ {
+  "id": "sheldrick",
+  "name": "Sheldrick Elephant Orphanage",
+  "kind": "Parks and wildlife",
+  "lat": -1.376825,
+  "lon": 36.774076,
+  "r": 150,
+  "text": "Raises orphaned elephants before their return to the wild.",
+  "wiki": "Sheldrick Wildlife Trust",
+  "also": [
+   "David Sheldrick Elephant Orphanage",
+   "David Sheldrick Wildlife Trust"
+  ]
+ },
+ {
+  "id": "snake-park",
+  "name": "Nairobi Snake Park",
+  "kind": "Parks and wildlife",
+  "lat": -1.274777,
+  "lon": 36.814905,
+  "r": 28,
+  "text": "Snakes, crocodiles and tortoises beside the museum."
+ },
+ {
+  "id": "rfuea",
+  "name": "RFUEA Ground",
+  "kind": "Sport",
+  "lat": -1.301482,
+  "lon": 36.771703,
+  "r": 110,
+  "text": "The home of Kenyan rugby, on Ngong Road.",
+  "wiki": "RFUEA Ground"
+ },
+ {
+  "id": "city-stadium",
+  "name": "City Stadium",
+  "kind": "Sport",
+  "lat": -1.293678,
+  "lon": 36.842329,
+  "r": 110,
+  "text": "Local football on Jogoo Road.",
+  "wiki": "Nairobi City Stadium"
+ },
+ {
+  "id": "city-market",
+  "name": "City Market",
+  "kind": "Markets and malls",
+  "lat": -1.283594,
+  "lon": 36.819506,
+  "r": 50,
+  "text": "Flowers, crafts and meat under a tall arched hall from the 1930s.",
+  "also": [
+   "City Market"
+  ]
+ },
+ {
+  "id": "gikomba",
+  "name": "Gikomba Market",
+  "kind": "Markets and malls",
+  "lat": -1.286343,
+  "lon": 36.841475,
+  "r": 260,
+  "text": "East Africa's great market for second-hand clothes.",
+  "wiki": "Gikomba"
+ },
+ {
+  "id": "wakulima",
+  "name": "Wakulima Market",
+  "kind": "Markets and malls",
+  "lat": -1.287628,
+  "lon": 36.832427,
+  "r": 80,
+  "text": "The city's wholesale market for fruit and vegetables, known as Marikiti.",
+  "also": [
+   "Marikiti"
+  ]
+ },
+ {
+  "id": "sarit",
+  "name": "Sarit Centre",
+  "kind": "Markets and malls",
+  "lat": -1.260768,
+  "lon": 36.801715,
+  "r": 90,
+  "text": "A Westlands shopping centre open since 1983.",
+  "wiki": "Sarit Centre",
+  "also": [
+   "Sarit Center"
+  ]
+ },
+ {
+  "id": "westgate",
+  "name": "Westgate Shopping Mall",
+  "kind": "Markets and malls",
+  "lat": -1.256861,
+  "lon": 36.803233,
+  "r": 80,
+  "text": "Reopened in 2015, two years after the attack in which 67 people were killed.",
+  "wiki": "Westgate Shopping Mall"
+ },
+ {
+  "id": "two-rivers",
+  "name": "Two Rivers Mall",
+  "kind": "Markets and malls",
+  "lat": -1.210865,
+  "lon": 36.794895,
+  "r": 230,
+  "text": "One of the largest malls in East and Central Africa.",
+  "wiki": "Two Rivers Mall"
+ },
+ {
+  "id": "trm",
+  "name": "Thika Road Mall",
+  "kind": "Markets and malls",
+  "lat": -1.219637,
+  "lon": 36.888532,
+  "r": 120,
+  "text": "On the Thika superhighway at Roysambu.",
+  "also": [
+   "Thika Road Mall TRM",
+   "TRM"
+  ]
+ },
+ {
+  "id": "hub-karen",
+  "name": "The Hub Karen",
+  "kind": "Markets and malls",
+  "lat": -1.320411,
+  "lon": 36.703738,
+  "r": 150,
+  "text": "Shops around open courtyards in Karen.",
+  "also": [
+   "The Hub Karen"
+  ]
+ },
+ {
+  "id": "yaya",
+  "name": "Yaya Centre",
+  "kind": "Markets and malls",
+  "lat": -1.293054,
+  "lon": 36.787877,
+  "r": 60,
+  "text": "A Kilimani shopping centre, with flats above.",
+  "wiki": "Yaya Centre"
+ },
+ {
+  "id": "uon",
+  "name": "University of Nairobi",
+  "kind": "Learning and health",
+  "lat": -1.280592,
+  "lon": 36.817349,
+  "r": 260,
+  "text": "The main campus. Its 22-storey tower opened in 2016.",
+  "wiki": "University of Nairobi",
+  "also": [
+   "University of Nairobi - Main Campus",
+   "University of Nairobi Tower"
+  ]
+ },
+ {
+  "id": "ku",
+  "name": "Kenyatta University",
+  "kind": "Learning and health",
+  "lat": -1.180967,
+  "lon": 36.929469,
+  "r": 650,
+  "text": "A former army camp on Thika Road that became a university in 1985.",
+  "wiki": "Kenyatta University"
+ },
+ {
+  "id": "strathmore",
+  "name": "Strathmore University",
+  "kind": "Learning and health",
+  "lat": -1.309965,
+  "lon": 36.813441,
+  "r": 190,
+  "text": "In Madaraka.",
+  "wiki": "Strathmore University"
+ },
+ {
+  "id": "knh",
+  "name": "Kenyatta National Hospital",
+  "kind": "Learning and health",
+  "lat": -1.300831,
+  "lon": 36.807232,
+  "r": 270,
+  "text": "Kenya's oldest and largest public referral hospital, founded in 1901.",
+  "wiki": "Kenyatta National Hospital"
+ },
+ {
+  "id": "wilson",
+  "name": "Wilson Airport",
+  "kind": "Getting around",
+  "lat": -1.324119,
+  "lon": 36.811248,
+  "r": 700,
+  "text": "Small planes for safaris, charters and the flying doctors of AMREF.",
+  "wiki": "Wilson Airport"
+ }
+]

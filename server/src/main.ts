@@ -11,9 +11,9 @@ import { startWatchdog } from './core/watchdog.ts';
 import { Streams } from './core/stream.ts';
 import { Db } from './core/db.ts';
 import { loadEnv } from './core/env.ts';
-import { cityHelper, loadAdapters, loadRegistry, loadRules, ROOT, tilesCity, tilesDir } from './core/load.ts';
+import { CITY_DIR, cityHelper, loadAdapters, loadRegistry, loadRules, ROOT, tilesCity, tilesDir } from './core/load.ts';
 import type { AdapterContext } from './core/adapter.ts';
-import { CITY } from '../../shared/city.ts';
+import { CITY, type Landmark } from '../../shared/city.ts';
 import { Runner } from './core/runtime.ts';
 import { Store } from './core/store.ts';
 import { userAgent } from './core/http.ts';
@@ -224,9 +224,29 @@ async function tourMedia(res: ServerResponse, rel: string) {
  * (<id>.json), or the picture itself at a modest size (<id>.jpg). Each is asked for when a card is opened and kept a day.
  */
 let wikiList: Map<string, [string | null, string | null]> | undefined; const wikiKept = new Map<string, { t: number; v: any }>();
+const markKept = new Map<string, { t: number; v: [string | null, string | null] | undefined }>();
+/**
+ * A landmark (cities/<id>/landmarks.json) names its article, and the picture is whatever that article shows, when it is a
+ * free one from Commons. An article about somewhere else is refused: a title can be moved, or belong to another town's namesake.
+ */
+async function landmarkArticle(id: string): Promise<[string | null, string | null] | undefined> {
+  const kept = markKept.get(id); if (kept && Date.now() - kept.t < 864e5) return kept.v;
+  const l = landmarks().find((x) => x.id === id); if (!l?.wiki) return undefined; let v: [string | null, string | null] | undefined;
+  try {
+    const r = await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(l.wiki.replace(/ /g, '_')), { signal: AbortSignal.timeout(15000), headers: { 'user-agent': userAgent(), accept: 'application/json' }, redirect: 'follow' });
+    if (r.ok) {
+      const j: any = await r.json(), c = j.coordinates, far = c ? Math.hypot((c.lat - l.lat) * 111, (c.lon - l.lon) * 111 * Math.cos((l.lat * Math.PI) / 180)) : 0;
+      if (j.type !== 'disambiguation' && far < 3 + (l.r / 1000) * 2) { const f = /\/wikipedia\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/]+)/.exec(j.originalimage?.source ?? j.thumbnail?.source ?? ''); v = [j.titles?.canonical?.replace(/_/g, ' ') ?? l.wiki, f && /\.(jpe?g|png)$/i.test(f[1]) ? decodeURIComponent(f[1]) : null]; }
+    } else if (r.status !== 404) return undefined; // ask again next time
+  } catch { return undefined; }
+  markKept.set(id, { t: Date.now(), v }); return v;
+}
+let marks: Landmark[] | undefined;
+function landmarks(): Landmark[] { if (!marks) { try { marks = JSON.parse(readFileSync(join(CITY_DIR, 'landmarks.json'), 'utf8')); } catch { marks = []; } } return marks!; }
 async function wiki(req: IncomingMessage, res: ServerResponse, rel: string) {
   if (!wikiList) { try { wikiList = new Map(Object.entries(JSON.parse(readFileSync(join(tilesDir(), 'r/wiki.json'), 'utf8')))); } catch { wikiList = new Map(); } }
-  const m = /^city\/wiki\/(Q\d{1,12})\.(json|jpg)$/.exec(rel), it = m && wikiList.get(m[1]);
+  const m = /^city\/wiki\/(Q\d{1,12}|L-[a-z0-9-]{1,60})\.(json|jpg)$/.exec(rel); let it = m && wikiList.get(m[1]);
+  if (m && !it && m[1].startsWith('L-')) it = await landmarkArticle(m[1].slice(2));
   if (!m || !it) { res.writeHead(404, { 'cache-control': 'public, max-age=3600' }).end(); return; }
   const [title, file] = it, get = (u: string) => fetch(u, { signal: AbortSignal.timeout(15000), headers: { 'user-agent': userAgent(), accept: 'application/json' }, redirect: 'follow' });
   try {

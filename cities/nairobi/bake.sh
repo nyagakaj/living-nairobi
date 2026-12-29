@@ -17,4 +17,5 @@ if [ ! -s "$P" ]; then
   [ -s "$P" ] || { echo 'No map extract could be downloaded. On GitHub, choose "Re-run failed jobs": it gets another machine.'; exit 1; }
 fi
 "$V/bin/python" "cities/$CITY/bake/rail.py" "$P" "cities/$CITY" "$G/misc"
-exec sh tools/bake/world.sh
+sh tools/bake/world.sh
+"$V/bin/python" tools/bake/records.py "$P" "$OUT"

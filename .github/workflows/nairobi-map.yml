@@ -41,7 +41,7 @@ jobs:
       - name: Report the railway
         if: always()
         run: |
-          { echo '### Railway'; echo '```'; sed -n '/^rail ways/,/Suswa weekend/p' bake.log; echo '```'; echo '### Last lines'; echo '```'; tail -15 bake.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo '### Railway'; echo '```'; sed -n '/^rail ways/,/Suswa weekend/p' bake.log; grep '^RECORDS' bake.log || true; echo '```'; echo '### Last lines'; echo '```'; tail -15 bake.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Keep the log on a branch of its own, so a failed build can be looked into
         if: always()
         run: |

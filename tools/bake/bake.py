@@ -46,13 +46,15 @@ piers = [g for g, k, fl in L['pier'] if fl != 'yes' and g.area > 20]
 log('water', len(ocean), len(inland), 'piers', len(piers))
 
 # height grid: smooth DTM from Terrarium, water filled from nearest shore
-dtm = np.load(GEO + '/ras/dtm10f.npy'); H10, W10 = dtm.shape; N_END = (TY1 + 1) * TILE
+dtm = np.load(GEO + '/ras/dtm10f.npy') - DATUM; H10, W10 = dtm.shape; N_END = (TY1 + 1) * TILE
 T10 = Affine(10, 0, GX0, 0, -10, N_END)
 wet_geoms = [g for g in ocean + [g for g, _ in inland] if not g.is_empty]
 wet = rasterize([(g, 1) for g in wet_geoms], out_shape=dtm.shape, transform=T10, dtype='u1', all_touched=True).astype(bool) if wet_geoms else np.zeros(dtm.shape, bool)
 pier_r = rasterize([(g, 1) for g in piers], out_shape=dtm.shape, transform=T10, dtype='u1').astype(bool) if piers else np.zeros_like(wet)
 wet &= ~pier_r
 dtm[pier_r & (dtm < 2.2)] = 2.6
+# heights are kept in sixteenths of a metre as 16-bit numbers. Past the top they turn over, and a hill is drawn as sea.
+if dtm.max() > 1840: raise SystemExit(f'the ground here reaches {dtm.max() + DATUM:.0f} m, more than the tiles can hold above {DATUM:.0f} m: set "datumM" in city.json just under the lowest ground, {dtm[dtm + DATUM > -400].min() + DATUM:.0f} m')
 if wet.any() and (~wet).any():
     idx = ndimage.distance_transform_edt(wet, return_distances=False, return_indices=True)
     land10 = dtm[idx[0], idx[1]]
@@ -425,6 +427,25 @@ def landmark(nm):
         if rx.search(nm or ''): return sty, tint
     return None
 
+# Buildings whose height is published but missing from the open data: bake.json "heights", [{"name": regex, "m": metres,
+# "at": [lat, lon] when the name is not enough, "parts": [...]}]. A footprint often takes in a tower and the low block
+# around it, so "parts" says how it rises: {"from", "to"} in metres with "of" (that share of the footprint's box),
+# or "r" (a round one, radius in metres), and "taper" (how much of that is left at the top).
+KNOWN = [(re.compile(k['name'], re.I), k, fwd(k['at'][1], k['at'][0]) if 'at' in k else None) for k in BAKE.get('heights', [])]
+def known(nm, x, n):
+    for rx, k, at in KNOWN:
+        if nm and rx.search(nm) and (at is None or math.hypot(at[0] - x, at[1] - n) < 120): return k
+def tower(o, p, z0, parts):
+    c = o[0]; m = c.mean(0)
+    for q in parts:
+        a, b, k = q.get('from', 0), q['to'], q.get('taper', 1)
+        if 'r' in q: w = np.linspace(0, 2 * math.pi, 28, endpoint=False); f = m + q['r'] * np.column_stack([np.cos(w), np.sin(w)])
+        elif q.get('of', 1) == 1 and k == 1: v, t = extrude(p, z0 + a, z0 + b, 4 if not a else 0); yield v, t, a, b, p; continue
+        else: f = m + (c - m) * q['of']
+        g = Polygon(f); v, t = extrude(g, z0 + a, z0 + b, 4 if not a else 0)
+        if k != 1: up = v[:, 2] > z0 + b - 1e-6; v[up, :2] = m + (v[up, :2] - m) * k
+        yield v, t, a, b, g
+
 def rnd01(x, n): return (math.sin(x * 12.9898 + n * 78.233) * 43758.5453) % 1.0
 class BMesh:
     def __init__(s): s.p = []; s.a = []; s.i = []; s.n = 0
@@ -538,7 +559,9 @@ def building_tile(tx, ty):
             elif BAREA[k] < 45: h = 3.4
             elif BAREA[k] < 240: h = 6.8 + rnd01(x, n) * 2.2
             else: h = 8.0
-        h = float(np.clip(h, 2.6, 120)); r = rnd01(x, n)
+        fx = known(nm, x, n)
+        if fx: h = fx['m']
+        h = float(np.clip(h, 2.6, 330)); r = rnd01(x, n)
         lm = landmark(nm)
         for p in polys(g):
             c = shapely.get_coordinates(p); z0 = float(height(c[:, 0], c[:, 1]).min()); area = p.area
@@ -546,6 +569,9 @@ def building_tile(tx, ty):
             sty = STY[sty_name]; o = obb(p)
             if o is None: continue
             rec(*p.bounds, z0, z0 + h, nm)
+            if fx and fx.get('parts') and area > 300:
+                for v, t, a, b, foot in tower(o, p, z0, fx['parts']): B.add(v, z0, sty, r, t, z0 + b, ox, on, tint); emit_mid(foot, z0 + a, z0 + b, sty, r, tint)
+                continue
             pitched = (sty in (0, 1, 3) and area < 500 and o[3] and area / o[3] > 0.58 and 4.0 < h < 14.5 and o[2] > 3.8 and tint == 0)
             if pitched:
                 rise = min(o[2] * .38, h * .38, 3.6) * (0.65 + r * .35); rise = min(rise, max(1.0, h - 2.6)); hip = 0.0 if r < .65 else min(.28, o[2] / o[1] * .38)
