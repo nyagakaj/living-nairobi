@@ -153,6 +153,7 @@
     ["Zimmerman", {"x": 8150, "z": -8610, "dist": 3200, "az": 20, "tilt": 38}]
   ],
   "text": {
+    "picture": "The centre of Nairobi as a miniature, with KICC, Times Tower, Bunge Tower and Uhuru Park",
     "live": "Planes are real and moving where they were last reported, a few seconds behind. The sun and the weather follow the real ones. Trains are placed by the published timetable, and matatus are simulated.",
     "searchHint": "Try KICC, Kibera or KQA",
     "buildingRest": "Outline: OpenStreetMap and Overture Maps. Height: published or mapped where known. Most buildings here have none recorded, so theirs is a guess from size and kind.",
