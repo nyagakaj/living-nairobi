@@ -3,6 +3,10 @@
 name: Build the Nairobi map
 on:
   workflow_dispatch:
+  # and by itself when cities/nairobi/map-build.txt changes, which is how a commit asks for a new map
+  push:
+    branches: [main]
+    paths: ['cities/nairobi/map-build.txt']
 permissions:
   contents: write
 concurrency:

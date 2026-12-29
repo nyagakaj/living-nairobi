@@ -44,6 +44,14 @@
     ]
   },
   "seasons": "evergreen",
+  "previews": [
+    {"id": "hot-dry", "name": "Hot and dry (Jan–Feb)", "weather": {"wx": "clear", "cloud": 0.08, "precipMmH": 0, "visibilityM": 20000, "tempC": 27, "windMps": 4}, "grass": 0.25},
+    {"id": "long-rains", "name": "Long rains (Mar–May)", "weather": {"wx": "rain", "cloud": 0.9, "precipMmH": 6, "rainMmH": 6, "visibilityM": 9000, "tempC": 19, "windMps": 4}, "grass": 1},
+    {"id": "cool-dry", "name": "Cool and dry (Jun–Sep)", "weather": {"wx": "cloudy", "cloud": 0.72, "precipMmH": 0, "visibilityM": 14000, "tempC": 16, "windMps": 3}, "grass": 0.6},
+    {"id": "short-rains", "name": "Short rains (Oct–Dec)", "weather": {"wx": "rain", "cloud": 0.62, "precipMmH": 2, "rainMmH": 2, "visibilityM": 13000, "tempC": 20, "windMps": 4}, "grass": 0.95},
+    {"id": "sunny", "name": "Sunny", "weather": {"wx": "clear", "cloud": 0.12, "precipMmH": 0, "visibilityM": 20000}, "grass": 0.9},
+    {"id": "mist", "name": "Morning mist", "weather": {"wx": "fog", "cloud": 0.8, "precipMmH": 0, "visibilityM": 1500, "windMps": 1}, "grass": 0.9}
+  ],
   "units": "metric",
   "view": {
     "open": {
@@ -145,6 +153,7 @@
     ["Zimmerman", {"x": 8150, "z": -8610, "dist": 3200, "az": 20, "tilt": 38}]
   ],
   "text": {
+    "live": "Planes are real and moving where they were last reported, a few seconds behind. The sun and the weather follow the real ones. Trains are placed by the published timetable, and matatus are simulated.",
     "searchHint": "Try KICC, Kibera or KQA",
     "buildingRest": "Outline: OpenStreetMap and Overture Maps. Height: published or mapped where known. Most buildings here have none recorded, so theirs is a guess from size and kind.",
     "layers": {

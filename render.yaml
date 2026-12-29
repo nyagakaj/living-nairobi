@@ -1,0 +1,28 @@
+# Puts Living Nairobi online with Render (https://render.com): New, Blueprint, choose this repository.
+# Free sleeps after 15 quiet minutes and takes about a minute to wake. For a site that is always up, change plan to starter.
+services:
+  - type: web
+    name: living-nairobi
+    runtime: node
+    plan: free
+    region: frankfurt
+    # the map is fetched here, so a waking server has it already
+    buildCommand: npm ci --include=dev && sh cities/nairobi/start.sh --prepare
+    startCommand: PUBLIC_URL=$RENDER_EXTERNAL_URL npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: CITY
+        value: nairobi
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_OPTIONS
+        value: --max-old-space-size=320
+      - key: TILE_CACHE_MB
+        value: "48"
+      - key: TRUST_PROXY
+        value: proxy
+      # adsb.fi, the usual first source, is for private use only
+      - key: AIRCRAFT_PROVIDER
+        value: adsb.lol
+      - key: PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD
+        value: "1"

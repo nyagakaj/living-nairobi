@@ -85,9 +85,16 @@ export interface City {
     standing?: string;
     /** the local name of the bike share, and of any layer in the Layers panel by its id */
     bikeshare?: string; layers?: Record<string, string>;
+    /** what in this city is live, for About, in place of the usual sentence */
+    live?: string;
     /** short paragraphs for About, on what else this city has to find */
     more?: string[];
   };
+  /**
+   * The seasons and weather offered under "Season & weather", in place of the usual spring, summer, autumn and snow.
+   * `weather` is what the sky does, as the weather feed would say it; `grass` runs from 0, parched, to 1, green.
+   */
+  previews?: Preview[];
   /** where the code is, for the About panel */
   repo?: string;
   /** who made this city's site: shown as "by <name>" under the title and in About, linked when there is a `url` */
@@ -107,6 +114,7 @@ export interface City {
 /** The engine's own credit, which every city shows in About unless its file says `"credit": false`. */
 export const ENGINE = { title: 'Living Boston', repo: 'https://github.com/RealMithrandir/living-boston', world: ['Living World', 'https://world.pja.fyi'] as [string, string] };
 
+export interface Preview { id: string; name: string; weather: Record<string, number | string>; leaf?: number; autumn?: number; spring?: number; grass?: number; snow?: boolean }
 /** A place worth finding, from cities/<id>/landmarks.json. */
 export interface Landmark {
   /** lowercase letters, digits and hyphens */

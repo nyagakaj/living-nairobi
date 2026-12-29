@@ -32,6 +32,14 @@ Edit `timetable.json`. A running server rereads it.
 - **Limuru:** held back by its `hold` line. Confirm the current times with Kenya Railways, correct them and delete that line.
 - **Commuter days:** the timetable found does not state days of running, so trains run daily here. Add `"days": [1,2,3,4,5]` to a train to limit it to weekdays.
 
+## Put it online
+
+`render.yaml` in the top folder holds the settings for [Render](https://render.com). Sign in there with GitHub, choose **New → Blueprint**, pick this repository and apply. Every push to `main` then updates the site. The free plan sleeps after 15 quiet minutes. A first visit downloads about 20 MB, so check your plan's monthly bandwidth before sharing it widely. For a busy site, use a small server with Cloudflare in front: [docs/DEPLOY.md](../../docs/DEPLOY.md).
+
+## Seasons
+
+`previews` in `city.json` is the list under the moon button. It holds Kenya's own seasons, and there is no snow or autumn.
+
 ## Landmarks and building cards
 
 - `landmarks.json` is the list behind the star button. Each has a name, kind, place, reach in metres (`r`), our own words and, if it has one, the title of its Wikipedia article. The article's opening and a free picture are fetched when a card opens, and only if the article is about the same spot.

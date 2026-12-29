@@ -3,19 +3,32 @@ import type { Live } from '../live/store.ts';
 import type { Fleet } from '../live/fleet.ts';
 import type { World } from '../live/world.ts';
 import { hourIn } from './dom.ts';
+import { sunMoon } from '../engine/sky.ts';
+import { CITY, type Preview } from '../../../shared/city.ts';
+
+const RAIN: Preview = { id: 'rain', name: 'Rain', weather: { wx: 'rain', precipMmH: 5, rainMmH: 5, cloud: 1, visibilityM: 8000, tempC: 11, windMps: 7 } }, FOG: Preview = { id: 'fog', name: 'Fog', weather: { wx: 'fog', visibilityM: 700, cloud: 1, tempC: 8, windMps: 1 } };
+/** The city's own list, or one that suits its `seasons`: nowhere evergreen is offered snow. */
+export const PREVIEWS: Preview[] = CITY.previews ?? (CITY.seasons === 'evergreen'
+  ? [{ id: 'sunny', name: 'Sunny', weather: { wx: 'clear', cloud: 0.1, precipMmH: 0 } }, { id: 'cloudy', name: 'Cloudy', weather: { wx: 'cloudy', cloud: 0.85, precipMmH: 0 } }, RAIN, FOG]
+  : [{ id: 'spring', name: 'Spring', weather: { cloud: 0.25 }, leaf: 0.7, spring: 1, grass: 0.9 }, { id: 'summer', name: 'Summer', weather: { cloud: 0.2 } }, { id: 'autumn', name: 'Autumn', weather: { cloud: 0.2 }, leaf: 0.95, autumn: 1, grass: 0.8 },
+    { id: 'snow', name: 'Snow', weather: { wx: 'snow', snowMmH: 3, precipMmH: 2, cloud: 0.72, visibilityM: 11000, snowDepthM: 0.15, tempC: -3, windMps: 5 }, leaf: 0, autumn: 1, grass: 0.2, snow: true }, RAIN, FOG]);
 
 type Frame = { t: number; rows: [string, string, number, number, number, number, number, string, string][] };
 /** One notion of "now": live, a lighting preview, or playback of recorded frames. */
 export class Clock {
-  onChange: (() => void)[] = []; isLive = true; paused = false; speed = 10; private pt = 0; private frames: Frame[] = []; private loading = false; private loadedTo = 0; private idx = 0; range = { from: 0, to: 0, frames: 0 }; lightOffset: number | null = null; preview: null | 'spring' | 'summer' | 'autumn' | 'snow' | 'rain' | 'fog' = null; pastEnv = new Map<string, any>(); pastObs: Observation[] = []; private ctxT = 0; private fired = 0;
+  onChange: (() => void)[] = []; isLive = true; paused = false; speed = 10; private pt = 0; private frames: Frame[] = []; private loading = false; private loadedTo = 0; private idx = 0; range = { from: 0, to: 0, frames: 0 }; lightOffset: number | null = null; preview: string | null = null; private lit = false; pastEnv = new Map<string, any>(); pastObs: Observation[] = []; private ctxT = 0; private fired = 0;
   constructor(private live: Live, private fleet: Fleet, private world: World) { void this.refreshRange(); }
+  previewed() { return this.preview ? PREVIEWS.find((p) => p.id === this.preview) : undefined; }
+  isDark() { return sunMoon(this.lightTime()).sun.alt < 4; }
+  /** Weather is chosen to be looked at, so by night it comes with midday light, which goes again with it. */
+  setPreview(id: string | null) { this.preview = id; if (id && this.lightOffset == null && this.isDark()) { this.lightOffset = 13; this.lit = true; } else if (!id && this.lit) { this.lightOffset = null; this.lit = false; } this.fire(); }
   fire() { this.onChange.forEach((f) => f()); }
   now() { return this.isLive ? this.live.now() : this.pt; }
   env<T = any>(k: string): T | undefined { return this.isLive ? this.live.get(k) : (this.pastEnv.get(k) ?? undefined); }
   weather(): any { return this.env('weather'); }
   lightTime() { const n = this.now(); return this.lightOffset == null ? n : n + (this.lightOffset - hourIn(n)) * 3600e3; }
   lightHour() { return this.lightOffset ?? hourIn(this.now()); }
-  setLight(h: number | null) { this.lightOffset = h; this.fire(); }
+  setLight(h: number | null) { this.lightOffset = h; this.lit = false; this.fire(); }
   async refreshRange() { try { this.range = await (await fetch('/api/history/range')).json(); } catch { /* keep the last */ } }
   async seek(t: number) { if (this.isLive) { this.isLive = false; this.world.playback = true; await this.refreshRange(); } this.pt = Math.min(Math.max(t, this.range.from), this.range.to - 30e3); this.frames = []; this.idx = 0; this.loadedTo = this.pt - 40e3; this.ctxT = 0; this.fleet.clear(); this.fleet.playback = this.speed; await this.more(); if (this.loadedTo < this.pt + 60e3) await this.more(); this.fire(); }
   goLive() { this.isLive = true; this.paused = false; this.world.playback = false; this.fleet.playback = 1; this.frames = []; this.fleet.clear(); for (const e of this.live.entities.values()) this.fleet.set(e); this.world.invalidate(); this.fire(); }

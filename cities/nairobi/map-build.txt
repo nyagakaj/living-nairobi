@@ -1,0 +1,3 @@
+Change this file to have GitHub build the map again.
+
+2026-12-29  high ground, tower heights, building details
