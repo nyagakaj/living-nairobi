@@ -21,6 +21,8 @@ export function clientKey(req: IncomingMessage, trust: string): string {
   let ip = '';
   if (trust === 'cloudflare') ip = String(req.headers['cf-connecting-ip'] ?? '');
   else if (trust === 'proxy') ip = String(req.headers['x-forwarded-for'] ?? '').split(',').pop()!.trim();
+  // Render puts the visitor first and its own machines after, so the last address would be one shared by everybody
+  else if (trust === 'render') ip = String(req.headers['cf-connecting-ip'] ?? req.headers['x-forwarded-for'] ?? '').split(',')[0].trim();
   if (!ip || ip.length > 45) ip = req.socket.remoteAddress ?? '?';
   if (ip.startsWith('::ffff:')) ip = ip.slice(7);
   if (ip.includes(':')) { const [a, b = ''] = ip.split('::'), h = a ? a.split(':') : [], t = b ? b.split(':') : []; const full = ip.includes('::') ? [...h, ...Array(Math.max(0, 8 - h.length - t.length)).fill('0'), ...t] : h; ip = full.slice(0, 4).join(':'); }
